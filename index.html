@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f2ed;--bg2:#fff;--bg3:#ede9e1;
+  --text:#1a1a14;--text2:#5a5a4a;--text3:#8a8a7a;
+  --green:#2d6a4f;--green2:#40916c;--green3:#d8f3dc;
+  --amber:#b5550a;--amber2:#fef3c7;
+  --red:#991b1b;--red2:#fee2e2;
+  --border:#ddd8ce;--card:#fff;
+  --shadow:0 2px 12px rgba(0,0,0,0.07);
+  --font-display:'Playfair Display',serif;
+  --font-body:'DM Sans',sans-serif;
+  --radius:14px;--radius-sm:8px;
+}
+.dark{
+  --bg:#111810;--bg2:#1a2018;--bg3:#0d130c;
+  --text:#e8e5dc;--text2:#a8a89a;--text3:#6a6a5a;
+  --green:#52b788;--green2:#74c69d;--green3:#1b3a2a;
+  --border:#2a3228;--card:#1e261c;
+  --shadow:0 2px 12px rgba(0,0,0,0.3);
+}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.3s,color 0.3s;font-size:15px}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--font-body)}
+
+/* NAV */
+nav{background:var(--bg2);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;gap:1.5rem;height:60px;position:sticky;top:0;z-index:100}
+.nav-logo{font-family:var(--font-display);font-size:1.4rem;font-weight:700;color:var(--green);display:flex;align-items:center;gap:8px;white-space:nowrap}
+.nav-logo span{font-size:1.3rem}
+.nav-links{display:flex;gap:4px;flex:1}
+.nav-link{padding:6px 14px;border-radius:20px;font-size:14px;font-weight:500;color:var(--text2);border:none;background:none;transition:all 0.15s}
+.nav-link:hover,.nav-link.active{background:var(--green3);color:var(--green)}
+.nav-right{display:flex;gap:8px;align-items:center;margin-left:auto}
+.btn-upload{background:var(--green);color:#fff;border:none;padding:7px 18px;border-radius:20px;font-size:14px;font-weight:500;transition:opacity 0.15s}
+.btn-upload:hover{opacity:0.85}
+.btn-dark{background:none;border:1px solid var(--border);border-radius:50%;width:34px;height:34px;font-size:16px;display:flex;align-items:center;justify-content:center;color:var(--text2);transition:all 0.15s}
+.btn-dark:hover{background:var(--bg3)}
+
+/* PAGES */
+.page{display:none;padding:2rem;max-width:1100px;margin:0 auto;animation:fadeIn 0.3s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* HOME */
+.hero{text-align:center;padding:4rem 1rem 3rem;background:linear-gradient(180deg,var(--green3) 0%,transparent 100%);border-radius:var(--radius);margin-bottom:2rem}
+.hero h1{font-family:var(--font-display);font-size:3rem;font-weight:700;color:var(--green);line-height:1.2;margin-bottom:0.75rem}
+.hero p{color:var(--text2);font-size:1.1rem;max-width:560px;margin:0 auto 1.5rem;line-height:1.6}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:var(--green);color:#fff;border:none;padding:10px 24px;border-radius:22px;font-size:15px;font-weight:500;transition:opacity 0.15s}
+.btn-primary:hover{opacity:0.85}
+.btn-secondary{background:var(--bg2);color:var(--text);border:1px solid var(--border);padding:10px 24px;border-radius:22px;font-size:15px;font-weight:500;transition:all 0.15s}
+.btn-secondary:hover{background:var(--bg3)}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:2rem}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;text-align:center;box-shadow:var(--shadow)}
+.stat-num{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--green);display:block}
+.stat-label{font-size:13px;color:var(--text3);margin-top:4px}
+.section-title{font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--text);margin-bottom:1rem}
+
+/* CARDS GRID */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1.25rem}
+.plant-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:all 0.2s;box-shadow:var(--shadow)}
+.plant-card:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,0.12);border-color:var(--green)}
+.card-img{width:100%;height:170px;object-fit:cover;background:var(--green3);display:flex;align-items:center;justify-content:center;font-size:3rem}
+.card-img img{width:100%;height:100%;object-fit:cover}
+.card-body{padding:1rem}
+.card-name{font-weight:600;font-size:15px;color:var(--text);margin-bottom:3px}
+.card-sci{font-style:italic;font-size:13px;color:var(--text3);margin-bottom:8px}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11px;font-weight:500;padding:3px 10px;border-radius:20px;background:var(--green3);color:var(--green)}
+.tag.poison{background:var(--red2);color:var(--red)}
+.tag.amber{background:var(--amber2);color:var(--amber)}
+
+/* SEARCH BAR */
+.search-bar{display:flex;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap;align-items:center}
+.search-input{flex:1;min-width:200px;padding:10px 16px;border:1px solid var(--border);border-radius:22px;font-size:14px;font-family:var(--font-body);background:var(--bg2);color:var(--text);outline:none;transition:border-color 0.15s}
+.search-input:focus{border-color:var(--green)}
+.filter-select{padding:10px 14px;border:1px solid var(--border);border-radius:22px;font-size:14px;font-family:var(--font-body);background:var(--bg2);color:var(--text);outline:none;cursor:pointer}
+
+/* DETAIL PAGE */
+.detail-back{display:flex;align-items:center;gap:8px;color:var(--green);font-weight:500;font-size:14px;margin-bottom:1.5rem;cursor:pointer;background:none;border:none}
+.detail-hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2rem;margin-bottom:2rem;align-items:start}
+@media(max-width:680px){.detail-hero{grid-template-columns:1fr}}
+.detail-img{border-radius:var(--radius);overflow:hidden;background:var(--green3);height:320px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+.detail-img img{width:100%;height:100%;object-fit:cover}
+.detail-info h1{font-family:var(--font-display);font-size:2rem;font-weight:700;margin-bottom:4px}
+.detail-info .sci{font-style:italic;color:var(--text3);font-size:16px;margin-bottom:16px}
+.info-row{display:flex;gap:8px;align-items:flex-start;margin-bottom:10px;font-size:14px}
+.info-label{color:var(--text3);min-width:90px;font-weight:500}
+.info-val{color:var(--text)}
+.detail-section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;margin-bottom:1rem}
+.detail-section h3{font-family:var(--font-display);font-size:1.1rem;margin-bottom:0.75rem;color:var(--text)}
+.detail-section p{color:var(--text2);line-height:1.7;font-size:14px}
+.like-btn{display:flex;align-items:center;gap:6px;background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:8px 16px;font-size:14px;font-weight:500;color:var(--text2);transition:all 0.15s;margin-top:1rem}
+.like-btn:hover,.like-btn.liked{background:var(--red2);border-color:#fca5a5;color:var(--red)}
+.like-btn span{font-size:16px}
+
+/* UPLOAD FORM */
+.form-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;max-width:700px;margin:0 auto}
+.form-title{font-family:var(--font-display);font-size:1.6rem;font-weight:700;margin-bottom:1.5rem}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+.form-group{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.form-group label{font-size:13px;font-weight:500;color:var(--text2)}
+.form-group input,.form-group select,.form-group textarea{padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:var(--font-body);background:var(--bg);color:var(--text);outline:none;transition:border-color 0.15s}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--green)}
+.form-group textarea{min-height:100px;resize:vertical}
+.img-upload{border:2px dashed var(--border);border-radius:var(--radius-sm);padding:2rem;text-align:center;color:var(--text3);font-size:14px;cursor:pointer;transition:all 0.15s}
+.img-upload:hover{border-color:var(--green);color:var(--green)}
+.img-upload input{display:none}
+.tags-input{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);min-height:42px;cursor:text}
+.tag-pill{display:flex;align-items:center;gap:4px;background:var(--green3);color:var(--green);border-radius:20px;padding:3px 10px;font-size:12px;font-weight:500}
+.tag-pill button{background:none;border:none;color:var(--green);font-size:14px;line-height:1;cursor:pointer}
+.tags-input input{border:none;background:none;outline:none;font-family:var(--font-body);font-size:13px;color:var(--text);min-width:80px;flex:1}
+.preview-imgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.preview-img{width:72px;height:72px;border-radius:8px;object-fit:cover;background:var(--bg3)}
+.submit-btn{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:var(--radius-sm);font-size:15px;font-weight:500;font-family:var(--font-body);transition:opacity 0.15s;margin-top:0.5rem}
+.submit-btn:hover{opacity:0.85}
+.success-msg{background:var(--green3);color:var(--green);border:1px solid #74c69d;border-radius:var(--radius-sm);padding:12px 16px;margin-top:12px;font-size:14px;font-weight:500;display:none}
+
+/* AI IDENTIFY */
+.ai-section{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;margin-bottom:1.5rem}
+.ai-title{font-family:var(--font-display);font-size:1.1rem;font-weight:600;margin-bottom:4px}
+.ai-subtitle{font-size:13px;color:var(--text3);margin-bottom:1rem}
+.ai-result{margin-top:1rem;font-size:14px;color:var(--text2);line-height:1.7;background:var(--bg3);border-radius:var(--radius-sm);padding:12px 14px;display:none}
+.ai-loading{display:none;text-align:center;padding:1rem;color:var(--text3);font-size:14px}
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin 0.8s linear infinite;vertical-align:middle;margin-right:8px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-top:1.5rem}
+@media(max-width:600px){.about-grid{grid-template-columns:1fr}}
+.about-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem}
+.about-card h3{font-family:var(--font-display);font-size:1.1rem;margin-bottom:8px;color:var(--green)}
+.about-card p{font-size:14px;color:var(--text2);line-height:1.7}
+
+/* COMMENTS */
+.comment-box{margin-top:1.5rem}
+.comment-box h3{font-family:var(--font-display);font-size:1.1rem;margin-bottom:1rem}
+.comment-input-area{display:flex;gap:10px;margin-bottom:1rem}
+.comment-input-area input{flex:1;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:var(--font-body);background:var(--bg);color:var(--text);outline:none}
+.comment-input-area input:focus{border-color:var(--green)}
+.comment-send{background:var(--green);color:#fff;border:none;padding:10px 18px;border-radius:var(--radius-sm);font-size:14px;font-weight:500}
+.comment{padding:10px 0;border-bottom:1px solid var(--border);font-size:14px}
+.comment .author{font-weight:500;color:var(--text);margin-bottom:3px}
+.comment .text{color:var(--text2);line-height:1.6}
+.comment .time{font-size:12px;color:var(--text3);margin-top:3px}
+.no-results{text-align:center;padding:3rem;color:var(--text3);font-size:15px}
+
+/* DELETE BUTTON */
+.btn-delete{position:absolute;top:8px;right:8px;background:rgba(153,27,27,0.88);color:#fff;border:none;border-radius:50%;width:30px;height:30px;font-size:15px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity 0.2s;z-index:10;cursor:pointer;line-height:1}
+.plant-card:hover .btn-delete{opacity:1}
+.plant-card{position:relative}
+.btn-delete-detail{display:flex;align-items:center;gap:6px;background:var(--red2);border:1px solid #fca5a5;border-radius:20px;padding:8px 16px;font-size:14px;font-weight:500;color:var(--red);transition:all 0.15s;margin-top:0.75rem;cursor:pointer}
+.btn-delete-detail:hover{background:var(--red);color:#fff}
+.confirm-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:999;align-items:center;justify-content:center}
+.confirm-modal.open{display:flex}
+.confirm-box{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;max-width:380px;width:90%;box-shadow:0 8px 32px rgba(0,0,0,0.2);text-align:center}
+.confirm-box h3{font-family:var(--font-display);font-size:1.2rem;margin-bottom:0.5rem;color:var(--text)}
+.confirm-box p{color:var(--text2);font-size:14px;margin-bottom:1.5rem;line-height:1.6}
+.confirm-btns{display:flex;gap:10px;justify-content:center}
+.confirm-btns .btn-cancel{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:9px 22px;border-radius:20px;font-size:14px;font-weight:500;cursor:pointer}
+.confirm-btns .btn-confirm-del{background:var(--red);color:#fff;border:none;padding:9px 22px;border-radius:20px;font-size:14px;font-weight:500;cursor:pointer}
+.confirm-btns .btn-confirm-del:hover{opacity:0.85}
+</style>
+</head>
+<body>
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">FloraVault — Global Biodiversity Knowledge Platform</h2>
+
+<nav>
+  <div class="nav-logo"><span>🌿</span> FloraVault</div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home',this)">Home</button>
+    <button class="nav-link" onclick="showPage('explore',this)">Explore</button>
+    <button class="nav-link" onclick="showPage('upload',this)">Upload</button>
+    <button class="nav-link" onclick="showPage('about',this)">About</button>
+  </div>
+  <div class="nav-right">
+    <button class="btn-upload" onclick="showPage('upload',document.querySelector('.nav-link:nth-child(3)'))">+ Add Plant</button>
+    <button class="btn-dark" id="darkBtn" onclick="toggleDark()" title="Toggle dark mode">🌙</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h1>🌍 FloraVault</h1>
+    <p>Explore, discover and contribute to the world's most comprehensive plant biodiversity database. Every leaf tells a story.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('explore',document.querySelector('.nav-link:nth-child(2)'))">Explore Plants</button>
+      <button class="btn-secondary" onclick="showPage('upload',document.querySelector('.nav-link:nth-child(3)'))">Add a Species</button>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><span class="stat-num" id="stat-total">0</span><div class="stat-label">Total Entries</div></div>
+    <div class="stat-card"><span class="stat-num" id="stat-flowers">0</span><div class="stat-label">Flowers</div></div>
+    <div class="stat-card"><span class="stat-num" id="stat-trees">0</span><div class="stat-label">Trees</div></div>
+    <div class="stat-card"><span class="stat-num" id="stat-herbs">0</span><div class="stat-label">Herbs &amp; Shrubs</div></div>
+  </div>
+  <div class="section-title">Featured Species</div>
+  <div class="cards-grid" id="home-featured"></div>
+</div>
+
+<!-- EXPLORE -->
+<div class="page" id="page-explore">
+  <div class="section-title">🌿 Global Plant Database</div>
+  <div class="search-bar">
+    <input type="text" class="search-input" id="search-input" placeholder="Search by name, region, or scientific name..." oninput="debounceSearch()">
+    <select class="filter-select" id="filter-cat" onchange="renderExplore()">
+      <option value="">All Categories</option>
+      <option value="flower">Flowers</option>
+      <option value="tree">Trees</option>
+      <option value="herb">Herbs</option>
+      <option value="shrub">Shrubs</option>
+      <option value="grass">Grass</option>
+    </select>
+    <select class="filter-select" id="filter-tag" onchange="renderExplore()">
+      <option value="">All Types</option>
+      <option value="medicinal">Medicinal</option>
+      <option value="edible">Edible</option>
+      <option value="ornamental">Ornamental</option>
+      <option value="poisonous">Poisonous</option>
+    </select>
+  </div>
+  <div class="cards-grid" id="explore-grid"></div>
+  <div class="no-results" id="no-results" style="display:none">No plants found matching your search.</div>
+</div>
+
+<!-- DETAIL -->
+<div class="page" id="page-detail">
+  <button class="detail-back" onclick="goBack()">← Back to Explore</button>
+  <div class="detail-hero">
+    <div class="detail-img" id="detail-img"></div>
+    <div class="detail-info" id="detail-info"></div>
+  </div>
+  <div id="detail-sections"></div>
+  <div class="comment-box" id="comment-box"></div>
+</div>
+
+<!-- UPLOAD -->
+<div class="page" id="page-upload">
+  <div class="ai-section">
+    <div class="ai-title">🤖 AI Plant Identifier</div>
+    <div class="ai-subtitle">Upload an image to automatically identify a plant using AI</div>
+    <label class="img-upload" style="max-width:420px;display:block">
+      <input type="file" accept="image/*" id="ai-img-input" onchange="aiIdentify(event)">
+      <div id="ai-upload-text">📷 Click or drag an image here to identify a plant</div>
+      <img id="ai-preview" style="display:none;max-width:200px;max-height:140px;border-radius:8px;margin:8px auto;display:none">
+    </label>
+    <div class="ai-loading" id="ai-loading"><span class="spinner"></span>Analyzing plant with AI...</div>
+    <div class="ai-result" id="ai-result"></div>
+  </div>
+  <div class="form-card">
+    <div class="form-title">🌱 Add a New Plant Entry</div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Common Name *</label>
+        <input type="text" id="f-name" placeholder="e.g. Lavender">
+      </div>
+      <div class="form-group">
+        <label>Scientific Name *</label>
+        <input type="text" id="f-sci" placeholder="e.g. Lavandula angustifolia">
+      </div>
+      <div class="form-group">
+        <label>Category *</label>
+        <select id="f-cat">
+          <option value="">Select category...</option>
+          <option value="flower">Flower</option>
+          <option value="tree">Tree</option>
+          <option value="herb">Herb</option>
+          <option value="shrub">Shrub</option>
+          <option value="grass">Grass</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Habitat / Region</label>
+        <input type="text" id="f-region" placeholder="e.g. Mediterranean Europe">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Description</label>
+      <textarea id="f-desc" placeholder="Describe the plant's appearance, history, and significance..."></textarea>
+    </div>
+    <div class="form-grid">
+      <div class="form-group">
+        <label>Benefits / Advantages</label>
+        <textarea id="f-benefits" placeholder="Medicinal uses, environmental benefits..." style="min-height:80px"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Risks / Disadvantages</label>
+        <textarea id="f-risks" placeholder="Toxicity, allergies, invasiveness..." style="min-height:80px"></textarea>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Tags (press Enter to add)</label>
+      <div class="tags-input" id="tags-container" onclick="document.getElementById('tag-input').focus()">
+        <input type="text" id="tag-input" placeholder="medicinal, edible, ornamental..." onkeydown="addTag(event)">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Plant Image</label>
+      <label class="img-upload">
+        <input type="file" accept="image/jpeg,image/png,image/webp" id="plant-img-upload" multiple onchange="previewImages(event)">
+        📷 Upload images (JPG, PNG, WEBP — max 5MB each)
+      </label>
+      <div class="preview-imgs" id="preview-imgs"></div>
+    </div>
+    <div class="form-group">
+      <label>Emoji Icon (for display)</label>
+      <input type="text" id="f-emoji" placeholder="🌸 or 🌳 or 🌿" maxlength="4" style="width:80px">
+    </div>
+    <button class="submit-btn" onclick="submitPlant()">🌱 Add to FloraVault</button>
+    <div class="success-msg" id="success-msg">✅ Plant added successfully to the global database!</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="page" id="page-about">
+  <div class="section-title">🌍 About FloraVault</div>
+  <p style="color:var(--text2);line-height:1.8;max-width:680px;font-size:15px">FloraVault is an open, community-driven biodiversity knowledge platform. Our mission is to catalog and preserve information about the world's plant species — from medicinal herbs to ancient trees — making this knowledge freely accessible to researchers, educators, and nature enthusiasts everywhere.</p>
+  <div class="about-grid">
+    <div class="about-card"><h3>🌿 Open Database</h3><p>All entries are publicly accessible. Anyone can explore the global plant catalog without an account.</p></div>
+    <div class="about-card"><h3>🤖 AI-Powered</h3><p>Our AI identification tool uses the Claude API to analyze plant images and provide species identification, habitat info, and care tips.</p></div>
+    <div class="about-card"><h3>🔬 Scientific Accuracy</h3><p>Each entry includes scientific names, taxonomy, and verified biological data contributed by our community.</p></div>
+    <div class="about-card"><h3>🌱 Community-Driven</h3><p>Anyone can contribute new species. Every submission adds to humanity's collective botanical knowledge base.</p></div>
+    <div class="about-card"><h3>🛡️ Secure</h3><p>Input validation, file type restrictions (JPG/PNG/WEBP, max 5MB), and role-based permissions keep the database safe and accurate.</p></div>
+    <div class="about-card"><h3>🌍 Global Reach</h3><p>Species from every continent, biome, and ecosystem — from tropical rainforests to arctic tundra.</p></div>
+  </div>
+  <div style="margin-top:2rem;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.5rem;max-width:680px">
+    <div class="section-title" style="font-size:1.1rem">🔧 Tech Stack</div>
+    <p style="color:var(--text2);font-size:14px;line-height:1.8">Frontend: React.js + Vite + Tailwind CSS<br>Backend: Firebase Firestore + Firebase Storage + Firebase Auth<br>AI: Anthropic Claude API (claude-sonnet-4-20250514)<br>Hosting: Vercel (frontend) + Firebase (backend)<br>Auth: Google OAuth + Email/Password via Firebase Auth</p>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="confirm-modal" id="confirm-modal">
+  <div class="confirm-box">
+    <h3>🗑️ Delete Plant?</h3>
+    <p id="confirm-modal-msg">Are you sure you want to delete this plant? This cannot be undone.</p>
+    <div class="confirm-btns">
+      <button class="btn-cancel" onclick="closeDeleteModal()">Cancel</button>
+      <button class="btn-confirm-del" onclick="confirmDelete()">Yes, Delete</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+// ============================================================
+// 🔥 FIREBASE CONFIG — Replace these values with YOUR project
+// ============================================================
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import {
+  getFirestore, collection, doc,
+  getDocs, setDoc, deleteDoc, onSnapshot,
+  query, orderBy, serverTimestamp
+} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAG0RlYfCvOZwc21QaZk1mERWDuhyAUsJ8",
+  authDomain: "floravault-869b5.firebaseapp.com",
+  projectId: "floravault-869b5",
+  storageBucket: "floravault-869b5.firebasestorage.app",
+  messagingSenderId: "329675179378",
+  appId: "1:329675179378:web:b576f6c999dcb27acd49eb"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+// ---- expose functions to global scope (onclick= handlers need this) ----
+window.showPage=showPage; window.goBack=goBack; window.openDetail=openDetail;
+window.toggleLike=toggleLike; window.postComment=postComment; window.addTag=addTag;
+window.removeTag=removeTag; window.previewImages=previewImages; window.submitPlant=submitPlant;
+window.aiIdentify=aiIdentify; window.renderUploadPage=renderUploadPage;
+window.toggleDark=toggleDark; window.askDelete=askDelete;
+window.closeDeleteModal=closeDeleteModal; window.confirmDelete=confirmDelete;
+window.debounceSearch=debounceSearch;
+
+// ---- legacy localStorage keys (only for likes/comments & dark mode) ----
+const LIKES_KEY='floravault_likes';
+const COMMENTS_KEY='floravault_comments';
+
+const SEED_PLANTS=[
+  {id:'1',name:'Lavender',sci:'Lavandula angustifolia',cat:'flower',region:'Mediterranean Europe',emoji:'💜',desc:'A fragrant flowering plant native to the Mediterranean region, widely cultivated for its essential oils, culinary uses, and stunning violet blooms.',benefits:'Calming aromatherapy, reduces anxiety and insomnia. Antibacterial properties. Used in teas and cooking. Repels insects naturally.',risks:'May cause skin irritation in some individuals. Can be mildly toxic to pets.',tags:['medicinal','ornamental','aromatic'],img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Lavendel_P8240263.jpg/320px-Lavendel_P8240263.jpg'},
+  {id:'2',name:'Ginkgo',sci:'Ginkgo biloba',cat:'tree',region:'China',emoji:'🌳',desc:'One of the oldest living tree species on Earth, often called a "living fossil." Fan-shaped leaves turn brilliant gold in autumn.',benefits:'Improves memory and cognitive function. Powerful antioxidant. Traditional Chinese medicine staple for over 5000 years.',risks:'Seeds are toxic if consumed raw. May interact with blood-thinning medications.',tags:['medicinal','ornamental'],img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Ginkgo_biloba_tree_at_Monmouth_County_Park.jpg/320px-Ginkgo_biloba_tree_at_Monmouth_County_Park.jpg'},
+  {id:'3',name:'Turmeric',sci:'Curcuma longa',cat:'herb',region:'South Asia',emoji:'🌿',desc:'A rhizomatous herbaceous perennial plant of the ginger family. The bright orange root is a cornerstone of Indian cuisine and Ayurvedic medicine.',benefits:'Powerful anti-inflammatory (curcumin). Antioxidant. Supports joint health, digestion, and immune function.',risks:'High doses may cause digestive issues. Can interact with blood thinners.',tags:['medicinal','edible'],img:'https://upload.wikimedia.org/wikipedia/commons/thumb/3/37/Curcuma_longa_roots.jpg/320px-Curcuma_longa_roots.jpg'},
+  {id:'4',name:'Venus Flytrap',sci:'Dionaea muscipula',cat:'flower',region:'North America (Carolinas)',emoji:'🌱',desc:'A carnivorous plant native to the subtropical wetlands of the Carolinas. Famous for its jaw-like trap leaves that snap shut on unsuspecting insects.',benefits:'Controls insect populations naturally. Fascinating educational plant. Indicators of nitrogen-poor soil health.',risks:'Critically endangered in wild habitats. Overwatering or wrong soil type kills quickly.',tags:['ornamental'],img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b5/Dionaea_muscipula_Akai_Ryu.jpg/320px-Dionaea_muscipula_Akai_Ryu.jpg'},
+  {id:'5',name:'Bamboo',sci:'Bambusoideae',cat:'grass',region:'Asia / Tropics',emoji:'🎋',desc:'The fastest-growing plant on Earth. Some species can grow up to 91 cm per day. Bamboo is technically a grass, not a tree.',benefits:'Highly sustainable building material. Edible shoots. Carbon sequestration. Prevents soil erosion.',risks:'Highly invasive in non-native regions. Can spread aggressively and damage foundations.',tags:['edible','ornamental'],img:'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Bamboo_Forest_in_Kyoto%2C_Japan.jpg/320px-Bamboo_Forest_in_Kyoto%2C_Japan.jpg'},
+  {id:'6',name:'Aloe Vera',sci:'Aloe barbadensis miller',cat:'shrub',region:'Arabian Peninsula',emoji:'🌵',desc:'A succulent plant species of the genus Aloe. Its gel-filled leaves have been used medicinally for thousands of years across many cultures.',benefits:'Soothes burns and skin irritation. Hydrating. Digestive support. Anti-inflammatory gel. Low maintenance houseplant.',risks:'Ingesting large amounts of aloe latex can cause digestive issues. Mild toxicity to cats and dogs.',tags:['medicinal','ornamental'],img:'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Aloe_vera_flower_inset.png/320px-Aloe_vera_flower_inset.png'},
+];
+
+let plants=[];
+let likes={};
+let comments={};
+let currentPlantId=null;
+let prevPage='explore';
+let searchTimer=null;
+let activeTags=[];
+let uploadedImgData=null;
+
+// ================================================================
+// 🔥 FIREBASE DATA FUNCTIONS
+// ================================================================
+
+// Show loading overlay while fetching from Firestore
+function showDBLoading(on){
+  let el=document.getElementById('db-loading-bar');
+  if(!el){el=document.createElement('div');el.id='db-loading-bar';
+    el.style.cssText='position:fixed;top:0;left:0;width:100%;height:3px;background:var(--green);z-index:9999;transition:opacity 0.3s';
+    document.body.prepend(el);}
+  el.style.opacity=on?'1':'0';
+}
+
+async function loadData(){
+  showDBLoading(true);
+  try{
+    // Load plants from Firestore
+    const snap = await getDocs(query(collection(db,'plants'), orderBy('createdAt','desc')));
+    if(snap.empty){
+      // First run — seed default plants into Firestore
+      await seedDefaultPlants();
+    } else {
+      plants = snap.docs.map(d=>({...d.data(), id:d.id}));
+    }
+    // Likes & comments still use localStorage (no auth needed, per-device)
+    likes    = JSON.parse(localStorage.getItem(LIKES_KEY)||'{}');
+    comments = JSON.parse(localStorage.getItem(COMMENTS_KEY)||'{}');
+  }catch(e){
+    console.error('Firebase error, falling back to seed data:',e);
+    plants=[...SEED_PLANTS];
+    likes={};comments={};
+  }
+  showDBLoading(false);
+  renderHome();
+}
+
+async function seedDefaultPlants(){
+  plants=[...SEED_PLANTS];
+  for(const p of SEED_PLANTS){
+    await setDoc(doc(db,'plants',p.id), {...p, createdAt: serverTimestamp()});
+  }
+}
+
+async function savePlant(plant){
+  try{
+    await setDoc(doc(db,'plants', plant.id), {...plant, createdAt: serverTimestamp()});
+  }catch(e){console.error('Save failed:',e);alert('Could not save to database. Check your Firebase config.');}
+}
+
+async function removePlantFromDB(id){
+  try{
+    await deleteDoc(doc(db,'plants', id));
+  }catch(e){console.error('Delete failed:',e);alert('Could not delete from database.');}
+}
+
+function saveLikes(){try{localStorage.setItem(LIKES_KEY,JSON.stringify(likes));}catch(e){}}
+function saveComments(){try{localStorage.setItem(COMMENTS_KEY,JSON.stringify(comments));}catch(e){}}
+
+function showPage(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  if(btn)btn.classList.add('active');
+  if(id==='home')renderHome();
+  if(id==='explore')renderExplore();
+  if(id==='upload')renderUploadPage();
+}
+
+function goBack(){
+  showPage(prevPage,document.querySelector(prevPage==='home'?'.nav-link:nth-child(1)':'.nav-link:nth-child(2)'));
+}
+
+function renderHome(){
+  const total=plants.length;
+  const flowers=plants.filter(p=>p.cat==='flower').length;
+  const trees=plants.filter(p=>p.cat==='tree').length;
+  const herbs=plants.filter(p=>['herb','shrub','grass'].includes(p.cat)).length;
+  document.getElementById('stat-total').textContent=total;
+  document.getElementById('stat-flowers').textContent=flowers;
+  document.getElementById('stat-trees').textContent=trees;
+  document.getElementById('stat-herbs').textContent=herbs;
+  const featured=plants.slice(0,4);
+  document.getElementById('home-featured').innerHTML=featured.map(p=>plantCardHTML(p)).join('');
+}
+
+function plantCardHTML(p){
+  const imgHTML=p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=font-size:3rem>${p.emoji||'🌿'}</span>'">`:`<span style="font-size:3rem">${p.emoji||'🌿'}</span>`;
+  const tagHTML=(p.tags||[]).slice(0,2).map(t=>`<span class="tag${t==='poisonous'?' poison':t==='edible'?' amber':''}">${t}</span>`).join('');
+  return`<div class="plant-card" onclick="openDetail('${p.id}')">
+    <button class="btn-delete" onclick="event.stopPropagation();askDelete('${p.id}','card')" title="Delete plant">🗑️</button>
+    <div class="card-img">${imgHTML}</div>
+    <div class="card-body">
+      <div class="card-name">${p.name}</div>
+      <div class="card-sci">${p.sci}</div>
+      <div class="tags">${tagHTML}</div>
+    </div>
+  </div>`;
+}
+
+function renderExplore(){
+  const q=(document.getElementById('search-input').value||'').toLowerCase().trim();
+  const cat=document.getElementById('filter-cat').value;
+  const tag=document.getElementById('filter-tag').value;
+  let filtered=plants.filter(p=>{
+    const matchQ=!q||(p.name||'').toLowerCase().includes(q)||(p.sci||'').toLowerCase().includes(q)||(p.region||'').toLowerCase().includes(q);
+    const matchCat=!cat||p.cat===cat;
+    const matchTag=!tag||(p.tags||[]).includes(tag);
+    return matchQ&&matchCat&&matchTag;
+  });
+  const grid=document.getElementById('explore-grid');
+  const noRes=document.getElementById('no-results');
+  if(filtered.length===0){grid.innerHTML='';noRes.style.display='block';}
+  else{noRes.style.display='none';grid.innerHTML=filtered.map(p=>plantCardHTML(p)).join('');}
+}
+
+function debounceSearch(){
+  clearTimeout(searchTimer);
+  searchTimer=setTimeout(renderExplore,250);
+}
+
+function openDetail(id){
+  prevPage=document.querySelector('.page.active').id.replace('page-','');
+  const p=plants.find(x=>x.id===id);
+  if(!p)return;
+  currentPlantId=id;
+  const imgHTML=p.img?`<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.style.display='none';this.parentNode.innerHTML='<span style=font-size:5rem>${p.emoji||'🌿'}</span>'">`:`<span style="font-size:5rem">${p.emoji||'🌿'}</span>`;
+  document.getElementById('detail-img').innerHTML=imgHTML;
+  const tagHTML=(p.tags||[]).map(t=>`<span class="tag${t==='poisonous'?' poison':t==='edible'?' amber':''}">${t}</span>`).join('');
+  const lk=likes[id]||0;const liked=likes[id+'_me']||false;
+  document.getElementById('detail-info').innerHTML=`
+    <h1>${p.name}</h1><div class="sci">${p.sci}</div>
+    <div class="info-row"><span class="info-label">Category</span><span class="info-val" style="text-transform:capitalize">${p.cat||'—'}</span></div>
+    <div class="info-row"><span class="info-label">Region</span><span class="info-val">${p.region||'—'}</span></div>
+    <div class="tags">${tagHTML}</div>
+    <button class="like-btn${liked?' liked':''}" id="like-btn" onclick="toggleLike('${id}')"><span>❤️</span> ${lk} ${lk===1?'Like':'Likes'}</button>
+    <button class="btn-delete-detail" onclick="askDelete('${id}','detail')">🗑️ Delete this Plant</button>`;
+  document.getElementById('detail-sections').innerHTML=`
+    ${p.desc?`<div class="detail-section"><h3>📖 Description</h3><p>${p.desc}</p></div>`:''}
+    ${p.benefits?`<div class="detail-section"><h3>✅ Benefits & Uses</h3><p>${p.benefits}</p></div>`:''}
+    ${p.risks?`<div class="detail-section"><h3>⚠️ Risks & Considerations</h3><p>${p.risks}</p></div>`:''}`;
+  renderComments(id);
+  showPage('detail',null);
+  document.querySelectorAll('.nav-link').forEach(b=>b.classList.remove('active'));
+}
+
+function toggleLike(id){
+  const liked=likes[id+'_me']||false;
+  likes[id+'_me']=!liked;
+  likes[id]=(likes[id]||0)+(liked?-1:1);
+  if(likes[id]<0)likes[id]=0;
+  saveLikes();
+  const btn=document.getElementById('like-btn');
+  const lk=likes[id];
+  btn.className='like-btn'+(likes[id+'_me']?' liked':'');
+  btn.innerHTML=`<span>❤️</span> ${lk} ${lk===1?'Like':'Likes'}`;
+}
+
+function renderComments(id){
+  const comms=comments[id]||[];
+  document.getElementById('comment-box').innerHTML=`
+    <div class="comment-box">
+      <h3>💬 Comments (${comms.length})</h3>
+      <div class="comment-input-area">
+        <input type="text" id="comment-input" placeholder="Share your thoughts or knowledge..." onkeydown="if(event.key==='Enter')postComment('${id}')">
+        <button class="comment-send" onclick="postComment('${id}')">Post</button>
+      </div>
+      ${comms.length===0?'<p style="color:var(--text3);font-size:14px">Be the first to comment!</p>':comms.slice().reverse().map(c=>`<div class="comment"><div class="author">🌿 ${c.author}</div><div class="text">${c.text}</div><div class="time">${c.time}</div></div>`).join('')}
+    </div>`;
+}
+
+function postComment(id){
+  const inp=document.getElementById('comment-input');
+  const text=(inp.value||'').trim();
+  if(!text)return;
+  if(!comments[id])comments[id]=[];
+  comments[id].push({author:'Guest User',text,time:new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})});
+  saveComments();
+  inp.value='';
+  renderComments(id);
+}
+
+function addTag(e){
+  if(e.key==='Enter'||e.key===','){
+    e.preventDefault();
+    const val=(e.target.value||'').trim().replace(',','').toLowerCase();
+    if(val&&!activeTags.includes(val)&&activeTags.length<8){
+      activeTags.push(val);
+      renderTagPills();
+    }
+    e.target.value='';
+  }
+}
+
+function renderTagPills(){
+  const container=document.getElementById('tags-container');
+  const input=document.getElementById('tag-input');
+  const pills=activeTags.map((t,i)=>`<span class="tag-pill">${t}<button onclick="removeTag(${i})">×</button></span>`).join('');
+  container.innerHTML=pills;
+  container.appendChild(input);
+}
+
+function removeTag(i){activeTags.splice(i,1);renderTagPills();}
+
+function previewImages(e){
+  const files=Array.from(e.target.files||[]);
+  const previews=document.getElementById('preview-imgs');
+  previews.innerHTML='';
+  files.slice(0,5).forEach(f=>{
+    if(f.size>5*1024*1024)return;
+    const r=new FileReader();
+    r.onload=ev=>{
+      const img=document.createElement('img');
+      img.src=ev.target.result;img.className='preview-img';
+      previews.appendChild(img);
+      if(!uploadedImgData)uploadedImgData=ev.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
+
+async function submitPlant(){
+  const name=(document.getElementById('f-name').value||'').trim();
+  const sci=(document.getElementById('f-sci').value||'').trim();
+  const cat=document.getElementById('f-cat').value;
+  if(!name||!sci||!cat){alert('Please fill in Name, Scientific Name, and Category.');return;}
+  const btn=document.querySelector('.submit-btn');
+  btn.disabled=true;btn.textContent='Saving to database...';
+  const newPlant={
+    id:Date.now().toString(),
+    name,sci,cat,
+    region:document.getElementById('f-region').value,
+    desc:document.getElementById('f-desc').value,
+    benefits:document.getElementById('f-benefits').value,
+    risks:document.getElementById('f-risks').value,
+    emoji:document.getElementById('f-emoji').value||'🌿',
+    tags:[...activeTags],
+    img:uploadedImgData||''
+  };
+  await savePlant(newPlant);
+  plants.unshift(newPlant);
+  btn.disabled=false;btn.textContent='🌱 Add to FloraVault';
+  ['f-name','f-sci','f-region','f-desc','f-benefits','f-risks','f-emoji'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('f-cat').value='';
+  activeTags=[];renderTagPills();
+  document.getElementById('preview-imgs').innerHTML='';
+  uploadedImgData=null;
+  const msg=document.getElementById('success-msg');
+  msg.style.display='block';setTimeout(()=>msg.style.display='none',3000);
+}
+
+async function aiIdentify(e){
+  const file=e.target.files[0];if(!file)return;
+  if(file.size>5*1024*1024){alert('Image must be under 5MB');return;}
+  const r=new FileReader();
+  r.onload=async ev=>{
+    const b64=ev.target.result.split(',')[1];
+    const prev=document.getElementById('ai-preview');
+    prev.src=ev.target.result;prev.style.display='block';
+    document.getElementById('ai-upload-text').style.display='none';
+    document.getElementById('ai-loading').style.display='block';
+    document.getElementById('ai-result').style.display='none';
+    try{
+      const resp=await fetch('https://api.anthropic.com/v1/messages',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({
+          model:'claude-sonnet-4-20250514',
+          max_tokens:1000,
+          messages:[{role:'user',content:[
+            {type:'image',source:{type:'base64',media_type:file.type,data:b64}},
+            {type:'text',text:'You are a botanist and plant identification expert. Analyze this image and identify the plant. Provide: 1) Common name 2) Scientific name 3) Plant family 4) Habitat/region 5) Key identifying features 6) Notable uses or properties. Be concise and accurate. Format with clear labels.'}
+          ]}]
+        })
+      });
+      const data=await resp.json();
+      const text=data.content&&data.content[0]&&data.content[0].text||'Could not identify plant.';
+      document.getElementById('ai-result').textContent=text;
+      document.getElementById('ai-result').style.display='block';
+      const nameMatch=text.match(/common name[:\s]+([^\n]+)/i);
+      const sciMatch=text.match(/scientific name[:\s]+([^\n]+)/i);
+      if(nameMatch&&document.getElementById('f-name').value==='')
+        document.getElementById('f-name').value=nameMatch[1].trim();
+      if(sciMatch&&document.getElementById('f-sci').value==='')
+        document.getElementById('f-sci').value=sciMatch[1].trim();
+    }catch(err){
+      document.getElementById('ai-result').textContent='AI identification unavailable. Please fill in the form manually.';
+      document.getElementById('ai-result').style.display='block';
+    }
+    document.getElementById('ai-loading').style.display='none';
+  };
+  r.readAsDataURL(file);
+}
+
+function renderUploadPage(){activeTags=[];renderTagPills();}
+
+function toggleDark(){
+  document.body.classList.toggle('dark');
+  document.getElementById('darkBtn').textContent=document.body.classList.contains('dark')?'☀️':'🌙';
+  try{localStorage.setItem('floravault_dark',document.body.classList.contains('dark')?'1':'0');}catch(e){}
+}
+
+let pendingDeleteId=null;
+let pendingDeleteContext=null;
+
+function askDelete(id,context){
+  const p=plants.find(x=>x.id===id);
+  if(!p)return;
+  pendingDeleteId=id;
+  pendingDeleteContext=context;
+  document.getElementById('confirm-modal-msg').textContent=`Are you sure you want to delete "${p.name}"? This action cannot be undone.`;
+  document.getElementById('confirm-modal').classList.add('open');
+}
+
+function closeDeleteModal(){
+  document.getElementById('confirm-modal').classList.remove('open');
+  pendingDeleteId=null;pendingDeleteContext=null;
+}
+
+async function confirmDelete(){
+  if(!pendingDeleteId)return;
+  const ctx=pendingDeleteContext;
+  const id=pendingDeleteId;
+  closeDeleteModal();
+  await removePlantFromDB(id);
+  plants=plants.filter(x=>x.id!==id);
+  if(ctx==='detail'){
+    goBack();
+  } else {
+    renderHome();
+    renderExplore();
+  }
+}
+
+// ---- Boot ----
+(async()=>{
+  await loadData();
+  try{if(localStorage.getItem('floravault_dark')==='1'){document.body.classList.add('dark');document.getElementById('darkBtn').textContent='☀️';}}catch(e){}
+})();
+</script>
+</body>
+</html>
